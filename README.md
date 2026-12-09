@@ -112,3 +112,10 @@ from generate_polytope import generate_ieq_from_incidence
 edges, matrix = read_incidence_to_edge_dict("incidence.txt")   # {'e12478': {'v1', 'v2', ...}, ...}
 ieq_file, n, m = generate_ieq_from_incidence("incidence")      # runs PORTA, returns 'MPG8,4.poi.ieq', 8, 4
 ```
+
+The same from the command line (the argument is the file name without `.txt`, default `incidence`):
+
+```
+python generate_polytope.py
+python generate_polytope.py delta_extended.incidence
+```

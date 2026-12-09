@@ -75,7 +75,19 @@ def main(incidence_file):
 
     return filename + ".poi.ieq", n, m
 
-def generate_ieq_from_incidence(base_name=None):
+def generate_ieq_from_incidence(base_name="incidence"):
+    """Run PORTA on the hypergraph in <base_name>.txt and return the facet file.
+
+    The incidence file has one row per edge and one column per vertex (1 = vertex in edge).
+    PORTA (xporta.exe in the current folder) computes the facets of the multilinear polytope;
+    the files MPG<n>,<m>.poi, .poi.ieq, .im and .inequalities are written in the current folder.
+
+    Example: incidence.txt with 4 rows of 8 numbers (4 edges on 8 vertices)
+        generate_ieq_from_incidence("incidence")  ->  ("MPG8,4.poi.ieq", 8, 4)
+      base_name : file name without ".txt"
+      returns   : (facet file, n = number of vertices, m = number of edges),
+                  or None if <base_name>.txt does not exist
+    """
     incidence_file = base_name + ".txt"
     
     if not os.path.exists(incidence_file):
@@ -94,6 +106,11 @@ def generate_ieq_from_incidence(base_name=None):
     return filename + ".poi.ieq", n, m
 
 if __name__ == "__main__":
-    filename, n, m = generate_ieq_from_incidence()
-    print(f"Generated file: {filename}")
-    print(f"Vertices: {n}, Edges: {m}")
+    # usage: python generate_polytope.py [base_name]   (default: incidence -> incidence.txt)
+    import sys
+    base = sys.argv[1] if len(sys.argv) > 1 else "incidence"
+    result = generate_ieq_from_incidence(base)
+    if result is not None:
+        filename, n, m = result
+        print(f"Generated file: {filename}")
+        print(f"Vertices: {n}, Edges: {m}")
