@@ -1,0 +1,74 @@
+{
+ "instance": "rand40.1250.1",
+ "n": 40,
+ "m": 1250,
+ "rep": 1,
+ "generator": {
+  "r_max": 6,
+  "coef_range": 100,
+  "linear": true,
+  "seed": 0,
+  "rep": 1
+ },
+ "opt": -4813.0,
+ "lp_sl": -16850.00000000001,
+ "runs": {
+  "ST2": {
+   "lp": -6907.204439723854,
+   "gap_closed": 82.60194035287986,
+   "stop": "no_violated_cut",
+   "rounds": 11,
+   "cuts_final": 991,
+   "loop_time": 10.578163600061089,
+   "source": "stageB"
+  },
+  "RI": {
+   "lp": -7934.54107309279,
+   "gap_closed": 74.06711744543666,
+   "stop": "no_violated_cut",
+   "rounds": 12,
+   "cuts_final": 887,
+   "loop_time": 5.848008700180799,
+   "source": "stageB"
+  },
+  "ST3": {
+   "lp": -6795.530288688349,
+   "gap_closed": 83.52969769304356,
+   "stop": "no_violated_cut",
+   "rounds": 22,
+   "cuts_final": 968,
+   "loop_time": 98.59536629985087,
+   "source": "stageB"
+  },
+  "flower": {
+   "lp": -10473.5,
+   "gap_closed": 52.97416299742465,
+   "stop": "no_violated_cut",
+   "rounds": 8,
+   "cuts_final": 652,
+   "cuts_generated": 1718,
+   "kept": {
+    "flower": 652
+   },
+   "loop_time": 0.7602138000074774,
+   "sep_time": 0.06408319994807243,
+   "source": "new"
+  },
+  "RI+ST3": {
+   "lp": -6794.833895396062,
+   "gap_closed": 83.53548313204236,
+   "stop": "no_violated_cut",
+   "rounds": 40,
+   "cuts_final": 965,
+   "cuts_generated": 8528,
+   "kept": {
+    "ri": 483,
+    "st|F|=2": 363,
+    "st|F|=3": 119
+   },
+   "loop_time": 87.52469759993255,
+   "sep_time": 80.77789479936473,
+   "source": "new"
+  }
+ }
+}

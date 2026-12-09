@@ -1,0 +1,314 @@
+{
+ "instance": "rand20.80.3",
+ "n": 20,
+ "m": 80,
+ "ref_primal": -1345.0,
+ "ref_proven_optimal": true,
+ "runs": {
+  "ST2": {
+   "lp": -1345.0,
+   "gap_closed": 100.0,
+   "stop": "no_violated_cut",
+   "rounds": 2,
+   "cuts_generated": 64,
+   "kept": {
+    "st|F|=1": 6,
+    "st|F|=2": 4
+   },
+   "loop_time": 0.037880999967455864,
+   "sep_time": 0.029611999983899295,
+   "final_check_time": 0.012653199955821037,
+   "history": [
+    {
+     "round": 0,
+     "bound": -1415.0,
+     "added": 0,
+     "sep_time": 0.0,
+     "lp_time": 0.0,
+     "max_viol": null,
+     "stage": null
+    },
+    {
+     "round": 1,
+     "bound": -1345.0,
+     "added": 64,
+     "sep_time": 0.016958800028078258,
+     "lp_time": 0.0,
+     "max_viol": 0.5,
+     "stage": 0
+    },
+    {
+     "round": 2,
+     "bound": -1345.0,
+     "added": 0,
+     "sep_time": 0.012653199955821037,
+     "lp_time": 0.0,
+     "max_viol": null,
+     "stage": null
+    }
+   ]
+  },
+  "ST3": {
+   "lp": -1345.0,
+   "gap_closed": 100.0,
+   "stop": "no_violated_cut",
+   "rounds": 2,
+   "cuts_generated": 64,
+   "kept": {
+    "st|F|=1": 6,
+    "st|F|=2": 4
+   },
+   "loop_time": 0.08860729995649308,
+   "sep_time": 0.08052079996559769,
+   "final_check_time": 0.06299809995107353,
+   "history": [
+    {
+     "round": 0,
+     "bound": -1415.0,
+     "added": 0,
+     "sep_time": 0.0,
+     "lp_time": 0.0,
+     "max_viol": null,
+     "stage": null
+    },
+    {
+     "round": 1,
+     "bound": -1345.0,
+     "added": 64,
+     "sep_time": 0.017522700014524162,
+     "lp_time": 0.016000032424926758,
+     "max_viol": 0.5,
+     "stage": 0
+    },
+    {
+     "round": 2,
+     "bound": -1345.0,
+     "added": 0,
+     "sep_time": 0.06299809995107353,
+     "lp_time": 0.0,
+     "max_viol": null,
+     "stage": null
+    }
+   ]
+  },
+  "ST4": {
+   "lp": -1345.0,
+   "gap_closed": 100.0,
+   "stop": "no_violated_cut",
+   "rounds": 2,
+   "cuts_generated": 64,
+   "kept": {
+    "st|F|=1": 6,
+    "st|F|=2": 4
+   },
+   "loop_time": 1.704084699973464,
+   "sep_time": 1.6959208000916988,
+   "final_check_time": 1.6793220000108704,
+   "history": [
+    {
+     "round": 0,
+     "bound": -1415.0,
+     "added": 0,
+     "sep_time": 0.0,
+     "lp_time": 0.0,
+     "max_viol": null,
+     "stage": null
+    },
+    {
+     "round": 1,
+     "bound": -1345.0,
+     "added": 64,
+     "sep_time": 0.01659880008082837,
+     "lp_time": 0.0,
+     "max_viol": 0.5,
+     "stage": 0
+    },
+    {
+     "round": 2,
+     "bound": -1345.0,
+     "added": 0,
+     "sep_time": 1.6793220000108704,
+     "lp_time": 0.0,
+     "max_viol": null,
+     "stage": null
+    }
+   ]
+  },
+  "flower": {
+   "lp": -1345.0,
+   "gap_closed": 100.0,
+   "stop": "no_violated_cut",
+   "rounds": 2,
+   "cuts_generated": 17,
+   "kept": {
+    "flower": 10
+   },
+   "loop_time": 0.017229199991561472,
+   "sep_time": 0.006745999911800027,
+   "final_check_time": 0.0030237999744713306,
+   "history": [
+    {
+     "round": 0,
+     "bound": -1415.0,
+     "added": 0,
+     "sep_time": 0.0,
+     "lp_time": 0.0,
+     "max_viol": null,
+     "stage": null
+    },
+    {
+     "round": 1,
+     "bound": -1345.0,
+     "added": 17,
+     "sep_time": 0.0037221999373286963,
+     "lp_time": 0.0,
+     "max_viol": 0.5,
+     "stage": 0
+    },
+    {
+     "round": 2,
+     "bound": -1345.0,
+     "added": 0,
+     "sep_time": 0.0030237999744713306,
+     "lp_time": 0.0,
+     "max_viol": null,
+     "stage": null
+    }
+   ]
+  },
+  "flower+ST4": {
+   "lp": -1345.0,
+   "gap_closed": 100.0,
+   "stop": "no_violated_cut",
+   "rounds": 2,
+   "cuts_generated": 17,
+   "kept": {
+    "flower": 10
+   },
+   "loop_time": 1.6786284999689087,
+   "sep_time": 1.6679351000348106,
+   "final_check_time": 1.6647095000371337,
+   "history": [
+    {
+     "round": 0,
+     "bound": -1415.0,
+     "added": 0,
+     "sep_time": 0.0,
+     "lp_time": 0.0,
+     "max_viol": null,
+     "stage": null
+    },
+    {
+     "round": 1,
+     "bound": -1345.0,
+     "added": 17,
+     "sep_time": 0.003225599997676909,
+     "lp_time": 0.0,
+     "max_viol": 0.5,
+     "stage": 0
+    },
+    {
+     "round": 2,
+     "bound": -1345.0,
+     "added": 0,
+     "sep_time": 1.6647095000371337,
+     "lp_time": 0.0,
+     "max_viol": null,
+     "stage": null
+    }
+   ]
+  },
+  "RI": {
+   "lp": -1345.0,
+   "gap_closed": 100.0,
+   "stop": "no_violated_cut",
+   "rounds": 2,
+   "cuts_generated": 33,
+   "kept": {
+    "ri": 11
+   },
+   "loop_time": 0.10735379997640848,
+   "sep_time": 0.09598230011761189,
+   "final_check_time": 0.045757400104776025,
+   "history": [
+    {
+     "round": 0,
+     "bound": -1415.0,
+     "added": 0,
+     "sep_time": 0.0,
+     "lp_time": 0.0,
+     "max_viol": null,
+     "stage": null
+    },
+    {
+     "round": 1,
+     "bound": -1345.0,
+     "added": 33,
+     "sep_time": 0.05022490001283586,
+     "lp_time": 0.0,
+     "max_viol": 0.5,
+     "stage": 0
+    },
+    {
+     "round": 2,
+     "bound": -1345.0,
+     "added": 0,
+     "sep_time": 0.045757400104776025,
+     "lp_time": 0.0,
+     "max_viol": null,
+     "stage": null
+    }
+   ]
+  },
+  "RI+ST4": {
+   "lp": -1345.0,
+   "gap_closed": 100.0,
+   "stop": "no_violated_cut",
+   "rounds": 2,
+   "cuts_generated": 33,
+   "kept": {
+    "ri": 11
+   },
+   "loop_time": 1.7764432999538258,
+   "sep_time": 1.7653051000088453,
+   "final_check_time": 1.7148693000199273,
+   "history": [
+    {
+     "round": 0,
+     "bound": -1415.0,
+     "added": 0,
+     "sep_time": 0.0,
+     "lp_time": 0.0,
+     "max_viol": null,
+     "stage": null
+    },
+    {
+     "round": 1,
+     "bound": -1345.0,
+     "added": 33,
+     "sep_time": 0.050435799988918006,
+     "lp_time": 0.0010001659393310547,
+     "max_viol": 0.5,
+     "stage": 0
+    },
+    {
+     "round": 2,
+     "bound": -1345.0,
+     "added": 0,
+     "sep_time": 1.7148693000199273,
+     "lp_time": 0.0,
+     "max_viol": null,
+     "stage": null
+    }
+   ]
+  }
+ },
+ "lp_sl": -1415.0,
+ "generator": {
+  "r_max": 6,
+  "coef_range": 100,
+  "linear": true,
+  "seed": 0,
+  "rep": 3
+ }
+}

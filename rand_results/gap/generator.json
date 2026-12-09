@@ -1,0 +1,9 @@
+{
+ "r_max": 6,
+ "coef_range": 100,
+ "linear": true,
+ "seed": 0,
+ "ns": "20,30,40,50,60",
+ "ratios": "2,4,8,16",
+ "reps": 5
+}
