@@ -4,3 +4,27 @@
 *.im
 *.inequalities
 porta.log
+
+# Python bytecode (regenerated automatically on import)
+__pycache__/
+
+# Papers and thesis are not distributed here
+*.pdf
+
+# Benchmark instances: downloaded automatically by bern_instances.py on first use
+bern_data/
+
+# Generated tables, logs and text summaries
+*.csv
+*.tex
+*.log
+*.err
+summary.txt
+
+# Results: only the experiments reported in the article are published
+bern_results/*
+!bern_results/gap/
+rand_results/*
+!rand_results/gap/
+!rand_results/gap_large/
+!rand_results/solve/
