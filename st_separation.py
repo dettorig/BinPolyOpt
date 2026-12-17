@@ -172,7 +172,9 @@ class STSeparator:
           * leaves are taken among nb = {e != f : e ∩ f != ∅, z_e > z_f}: a leaf l satisfies
             violation <= z_l - z_f, and a leaf missing f is dominated by the inequality without it
             (same C_f, still connected, smaller violation);
-          * middles: every m != f with z_m > z_f (violation <= z_m - z_f); m may miss f;
+          * middles: every m != f with z_m > z_f (violation <= z_m - z_f); m may miss f; a middle is
+            then dropped when z_m - z_f - 2 lb(m) <= tol, where lb(m) = min_{b in m} (z_b - max z_l over
+            the leaves l through b) bounds the cost of each of the two leaves (exact: same cuts);
           * for fixed f, b and class S the best leaves are those with the largest z_l; keeping the
             best `top` = 3 per (b, S) guarantees the best leaf different from m and from the other
             leaf is available;
@@ -209,6 +211,14 @@ class STSeparator:
         mids = mids[mids != f]
         if self.max_middles is not None and mids.size > self.max_middles:
             mids = mids[np.argpartition(-ze[mids], self.max_middles - 1)[: self.max_middles]]
+        if mids.size == 0:
+            return []
+        # attachment bound (added 2026-12): both leaves cost at least lb(m) = min over b in m of
+        # (z_b - best leaf through b), so violation <= z_m - z_f - 2 lb(m); same cuts, fewer middles
+        best_leaf = Tval[:, :, 0].max(axis=1)                       # (n+1,)
+        EVb = np.where(EV[mids] > 0, EV[mids], 0)
+        lb = (zb[EVb] - best_leaf[EVb]).min(axis=1)
+        mids = mids[ze[mids] - zf - 2.0 * lb > tol]
         if mids.size == 0:
             return []
         Mm = self.masks[mids]

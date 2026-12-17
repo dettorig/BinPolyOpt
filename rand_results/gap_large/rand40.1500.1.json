@@ -37,7 +37,7 @@
    "stop": "no_violated_cut",
    "rounds": 24,
    "cuts_final": 1180,
-   "loop_time": 159.59030509996228,
+   "loop_time": 82.62119109998457,
    "source": "stageB"
   },
   "flower": {
@@ -66,8 +66,8 @@
     "st|F|=2": 436,
     "st|F|=3": 127
    },
-   "loop_time": 139.1830392999109,
-   "sep_time": 124.39438270009123,
+   "loop_time": 75.52306810001028,
+   "sep_time": 60.628647900070064,
    "source": "new"
   }
  }

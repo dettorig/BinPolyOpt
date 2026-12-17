@@ -23867,14 +23867,14 @@
   },
   "ST3": {
    "status": "optimal",
-   "runtime": 23.191999912261963,
+   "runtime": 21.950000047683716,
    "nodes": 740.0,
    "n_cuts": 928,
    "cut_mode": "user",
    "primal": -4927.0,
    "dual": -4927.0,
    "gap": 0.0,
-   "max_mem_gb": 0.188525354,
+   "max_mem_gb": 0.185530495,
    "cut_stats": {
     "User": 881,
     "Implied bound": 1,
@@ -23884,8 +23884,8 @@
     "BQP": 407
    },
    "user_cuts_applied": 881,
-   "loop_time": 114.7908423000481,
-   "total_time": 137.98284221231006,
+   "loop_time": 60.26967729997705,
+   "total_time": 82.21967734766076,
    "loop": {
     "lp_sl": -15919.666666666666,
     "lp": -6466.040133670447,
@@ -23893,7 +23893,7 @@
     "rounds": 24,
     "cuts_generated": 9310,
     "cuts_final": 928,
-    "sep_time": 108.29366089962423
+    "sep_time": 53.70483840000816
    },
    "cuts": [
     {

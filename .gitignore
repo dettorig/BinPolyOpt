@@ -24,7 +24,9 @@ summary.txt
 # Results: only the experiments reported in the article are published
 bern_results/*
 !bern_results/gap/
+!bern_results/f1_check/
 rand_results/*
 !rand_results/gap/
 !rand_results/gap_large/
 !rand_results/solve/
+!rand_results/st4_gap/
