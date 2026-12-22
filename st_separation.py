@@ -93,9 +93,21 @@ def cut_to_string(cut, inst):
 class STSeparator:
     """Separation of ST inequalities from Berge-cycles of length 2 and 3 through f."""
 
-    def __init__(self, inst, max_neighbors=None, tol=1e-6, max_middles=None):
+    def __init__(self, inst, max_neighbors=None, tol=1e-6, max_middles=None, private_leaves=False):
+        """
+        private_leaves=False (default, used for all published results): a leaf of T must meet f.
+        private_leaves=True: every leaf of T must have a private vertex of f, that is, a vertex of f in
+        no other hyperedge of F (article, third rule of Section 5.1; exact by Proposition 5, since a
+        leaf without private vertex can be deleted without decreasing the violation). Applies to
+        |F| = 2 and |F| = 3 (not to the |F| = 4 code).
+          Example, f = {1,2,3}: leaves with traces {1} and {1,2} are combined only if
+          private_leaves=False ({1} has no private vertex); traces {1} and {2,3} in both cases.
+        self.stats counts the evaluated candidates (see separate), for comparing the two rules.
+        """
         self.inst = inst
         self.tol = tol
+        self.private_leaves = private_leaves
+        self.stats = dict(f2_evaluated=0, f2_violated=0, f3_evaluated=0, f3_violated=0)
         self.max_neighbors = max_neighbors          # heuristic cap per f (None = exact)
         self.max_middles = max_middles              # heuristic cap on |F| = 3 middles per f (None = exact)
         self._popcount_small = np.array([bin(u).count("1") for u in range(1 << 6)])
@@ -128,17 +140,23 @@ class STSeparator:
 
     def _class_pairs(self, k):
         """All pairs (c1 <= c2) of nonempty subsets of a k-set f, excluding c1 = c2 = single vertex
-        (no Berge-cycle through f). Returns arrays c1, c2."""
-        if k not in self._pairs_cache:
+        (no Berge-cycle through f); with private_leaves, only the pairs in which neither set contains
+        the other (each leaf has a private vertex). Returns arrays c1, c2.
+          Example, k = 2 (f = {1,2}, sets as bitmasks 1={1}, 2={2}, 3={1,2}): default 4 pairs
+          (1,2), (1,3), (2,3), (3,3); with private_leaves only (1,2)."""
+        key = (k, self.private_leaves)
+        if key not in self._pairs_cache:
             c1, c2 = [], []
             for a in range(1, 1 << k):
                 for b in range(a, 1 << k):
                     if a == b and bin(a).count("1") == 1:
                         continue
+                    if self.private_leaves and not ((a & ~b) and (b & ~a)):
+                        continue
                     c1.append(a)
                     c2.append(b)
-            self._pairs_cache[k] = (np.asarray(c1), np.asarray(c2))
-        return self._pairs_cache[k]
+            self._pairs_cache[key] = (np.asarray(c1), np.asarray(c2))
+        return self._pairs_cache[key]
 
     def _has_berge_cycle_through_f(self, f, F):
         """H = {f} ∪ F (|F| <= 2) contains a Berge-cycle through f."""
@@ -253,7 +271,13 @@ class STSeparator:
         union = code_m[:, None] | p1[None, :] | p2[None, :]
         V = ze[mids][:, None] - zf - pen_of[union] - tot
         V[self._popcount_small[union] < 2] = -np.inf               # Berge-cycle through f
+        if self.private_leaves:                                     # each leaf has a private vertex
+            no_priv = ((p1[None, :] & ~(code_m[:, None] | p2[None, :])) == 0) | \
+                      ((p2[None, :] & ~(code_m[:, None] | p1[None, :])) == 0)
+            V[no_priv] = -np.inf
+        self.stats["f3_evaluated"] += int(np.isfinite(V).sum())
         flat = np.flatnonzero(V.ravel() > tol)
+        self.stats["f3_violated"] += int(flat.size)
         if flat.size == 0:
             return []
         if flat.size > top:
@@ -533,6 +557,8 @@ class STSeparator:
                 V = T1[:, c1] + np.where(same, T2[:, c1], T1[:, c2])
                 V = V - zb[:, None] - zf - pen_of[c1 | c2][None, :]
                 bs, ps = np.nonzero(V > tol)
+                self.stats["f2_evaluated"] += int(np.isfinite(V).sum())
+                self.stats["f2_violated"] += int(bs.size)
                 for b, p in zip(bs, ps):
                     r1 = E1[b, c1[p]]
                     r2 = E2[b, c1[p]] if same[p] else E1[b, c2[p]]
@@ -666,7 +692,8 @@ class STSeparator:
 def root_cutting_loop(inst, threads=None, lengths=(2, 3), max_rounds=50, max_cuts_per_round=None,
                       max_per_f=3, time_limit=600.0, stall_rounds=3, stall_tol=1e-4,
                       max_neighbors=None, tol=1e-5, verbose=False, return_point=False,
-                      max_F=2, max_middles=None, return_all_cuts=False, family="st", staged=True):
+                      max_F=2, max_middles=None, return_all_cuts=False, family="st", staged=True,
+                      private_leaves=False):
     """
     Solve the LP of the standard linearization, then repeatedly add the most violated cuts of the
     chosen family: 'st' (spanning-tree inequalities with |F| <= max_F), 'flower' or 'ri' (running
@@ -678,7 +705,9 @@ def root_cutting_loop(inst, threads=None, lengths=(2, 3), max_rounds=50, max_cut
     ones only if it finds nothing; 'no_violated_cut' is still reached only when the full |F| <= max_F
     separator finds nothing, so the final bound is the same as without staging.
     max_cuts_per_round=None means max(2000, m // 10).
+    private_leaves: leaf rule of the ST separator (see STSeparator.__init__); False = published setting.
     Only cuts with a nonzero dual at the final LP are returned (the final LP value is unchanged).
+    The returned dict also has 'sep_stats' (candidate counts of the ST separator, see STSeparator).
     """
     t_start = time.perf_counter()
     if max_cuts_per_round is None:
@@ -689,9 +718,12 @@ def root_cutting_loop(inst, threads=None, lengths=(2, 3), max_rounds=50, max_cut
     assert model.Status == GRB.OPTIMAL, f"LP status {model.Status}"
     lp_sl = model.ObjVal
     stages = []
+    st_seps = []
     for fam in ([family] if isinstance(family, str) else list(family)):   # e.g. ("ri", "st"): union
         if fam == "st":
-            sep = STSeparator(inst, max_neighbors=max_neighbors, tol=tol, max_middles=max_middles)
+            sep = STSeparator(inst, max_neighbors=max_neighbors, tol=tol, max_middles=max_middles,
+                              private_leaves=private_leaves)
+            st_seps.append(sep)
             levels = list(range(2, max_F + 1)) if staged else [max_F]
             stages += [lambda zv_, ze_, skip, sep=sep, mf=mf: sep.separate(
                 zv_, ze_, lengths=lengths, max_per_f=max_per_f, skip=skip, max_F=mf) for mf in levels]
@@ -762,7 +794,8 @@ def root_cutting_loop(inst, threads=None, lengths=(2, 3), max_rounds=50, max_cut
     model.dispose()
     out = dict(family=family if isinstance(family, str) else "+".join(family), lp_sl=lp_sl, lp_st=lp_st,
                rounds=len(history) - 1, stop_reason=stop_reason, cuts_generated=len(added), cuts=final_cuts, loop_time=loop_time,
-               sep_time=sum(h["sep_time"] for h in history), history=history)
+               sep_time=sum(h["sep_time"] for h in history), history=history,
+               sep_stats={k: sum(s.stats[k] for s in st_seps) for k in st_seps[0].stats} if st_seps else None)
     if return_point:
         out["point"] = point
     if return_all_cuts:                        # every cut added in any round (for verification only)

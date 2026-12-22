@@ -30,3 +30,4 @@ rand_results/*
 !rand_results/gap_large/
 !rand_results/solve/
 !rand_results/st4_gap/
+!rand_results/leaf_rule/
