@@ -697,7 +697,8 @@ def root_cutting_loop(inst, threads=None, lengths=(2, 3), max_rounds=50, max_cut
     """
     Solve the LP of the standard linearization, then repeatedly add the most violated cuts of the
     chosen family: 'st' (spanning-tree inequalities with |F| <= max_F), 'flower' or 'ri' (running
-    intersection inequalities, see ri_separation.py), or a tuple of them, e.g. ('ri', 'st'), for the
+    intersection inequalities, see ri_separation.py), 'ob' (odd beta-cycle inequalities with E^- = {f}
+    and |F| = 2, see ob_separation.py), or a tuple of them, e.g. ('ri', 'st'), for the
     union of the families (each round uses the first separator, in this order, that finds a cut).
     Stops when no cut is violated, after max_rounds, when time_limit (s) is exceeded, or when the
     bound improved by less than stall_tol * max(1, |gap so far|) over the last stall_rounds rounds.
@@ -731,6 +732,11 @@ def root_cutting_loop(inst, threads=None, lengths=(2, 3), max_rounds=50, max_cut
             import ri_separation
             rsep = ri_separation.RISeparator(inst, flower=(fam == "flower"), tol=tol)
             stages.append(lambda zv_, ze_, skip, rsep=rsep: rsep.separate(zv_, ze_, max_per_f=max_per_f,
+                                                                          skip=skip))
+        elif fam == "ob":                      # odd beta-cycle ineqs, E^- = {f}, |F| = 2 (ob_separation.py)
+            import ob_separation
+            osep = ob_separation.OBSeparator(inst, tol=tol)
+            stages.append(lambda zv_, ze_, skip, osep=osep: osep.separate(zv_, ze_, max_per_f=max_per_f,
                                                                           skip=skip))
         else:
             raise ValueError(f"unknown family {fam!r}")

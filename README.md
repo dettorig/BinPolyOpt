@@ -37,8 +37,10 @@ polynomial optimization problems. The repository has two parts:
 |---|---|
 | `st_separation.py` | ST inequalities: exact separation for \|F\| <= 2, 3, 4; root cutting loop; MIP solve with the root cuts as user cuts |
 | `ri_separation.py` | Flower and RI inequalities with exact separation (Del Pia, Khajavirad and Sahinidis, Math. Prog. Comp., 2020) |
+| `ob_separation.py` | Odd β-cycle inequalities with a single negative hyperedge on β-cycles of length 3 (the ST inequalities with \|F\| = 2 that are odd β-cycle inequalities), with exact separation |
 | `bern_instances.py`, `random_instances.py` | Instances (see above) |
 | `gap_bernasconi.py`, `gap_random.py`, `gap_random_large.py` | **Gap experiment**: root integrality gap closed by each relaxation, with exact cutting loops (run until no inequality of the family is violated) |
+| `gap_ri_ob2.py` | Gap of RI + odd β-cycle inequalities (`ob_separation.py`) on the 50 instances of `rand_results/gap_large`, compared with RI, ST \|F\| <= 2 and RI + ST \|F\| <= 3 |
 | `gap_bernasconi_summary.py` | Summary statistics of the gap experiment on Bernasconi |
 | `solve_bernasconi.py`, `solve_random.py` | **Solve experiment**: Gurobi alone vs Gurobi with the root cuts, 1 h per run with the time of the cutting loop included |
 | `solve_bernasconi_all.sh` / `.ps1` | Run all variants of the Bernasconi solve experiment |
@@ -56,9 +58,10 @@ Each results folder holds one JSON file per instance:
 | `rand_results/gap` | Gap experiment on a random grid: n in {20, ..., 60}, m/n in {2, 4, 8, 16}, 5 repetitions (100 instances) |
 | `rand_results/solve` | Solve experiment on 50 random instances: Gurobi alone, + ST \|F\| <= 2, + RI, + ST \|F\| <= 3. The JSONs include the cuts given to Gurobi. |
 | `rand_results/gap_large` | Gap experiment on the same 50 instances as `rand_results/solve` |
+| `rand_results/ri_ob2` | Gap of RI + odd β-cycle inequalities (\|E⁻\| = 1, β-cycles of length 3) on the same 50 instances |
 
 The tables are not stored. Each experiment script recreates them from the JSON files with `--tables-only`, for
-example `python solve_random.py --tables-only`.
+example `python solve_random.py --tables-only` (for `gap_ri_ob2.py` the option is `--summary-only`).
 
 The Bernasconi solve experiment is provided as code only (`solve_bernasconi.py`); its results are
 not included.
@@ -72,6 +75,7 @@ python gap_bernasconi.py --max-m 15000 --out bern_results/gap
 python gap_random.py --out rand_results/gap
 python solve_random.py --reps 10 --out rand_results/solve
 python gap_random_large.py --out rand_results/gap_large --solve-dir rand_results/solve
+python gap_ri_ob2.py --out rand_results/ri_ob2 --gap-dir rand_results/gap_large
 ```
 
 The cutting loops have no time limit. On the largest Bernasconi instances a single relaxation can

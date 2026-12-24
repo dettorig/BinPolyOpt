@@ -1,0 +1,46 @@
+{
+ "instance": "rand60.1250.4",
+ "n": 60,
+ "m": 1250,
+ "rep": 4,
+ "generator": {
+  "r_max": 6,
+  "coef_range": 100,
+  "linear": true,
+  "seed": 0,
+  "rep": 4
+ },
+ "opt": -5248.0,
+ "lp_sl": -14718.0,
+ "runs": {
+  "RI": {
+   "lp": -9036.305118928276,
+   "gap_closed": 59.9967780472199,
+   "source": "gap_large"
+  },
+  "ST2": {
+   "lp": -7126.209385893962,
+   "gap_closed": 80.16674354916618,
+   "source": "gap_large"
+  },
+  "RI+ST3": {
+   "lp": -6960.055558746303,
+   "gap_closed": 81.92127181894082,
+   "source": "gap_large"
+  },
+  "RI+OB2": {
+   "lp": -7108.145015974219,
+   "gap_closed": 80.35749719140212,
+   "stop": "no_violated_cut",
+   "rounds": 22,
+   "cuts_final": 925,
+   "cuts_generated": 4584,
+   "kept": {
+    "ri": 342,
+    "OB2": 583
+   },
+   "loop_time": 8.715472899959423,
+   "sep_time": 5.782856700010598
+  }
+ }
+}
