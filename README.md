@@ -123,3 +123,12 @@ The same from the command line (the argument is the file name without `.txt`, de
 python generate_polytope.py
 python generate_polytope.py delta_extended.incidence
 ```
+
+## Use of AI assistance
+
+Parts of the code in this repository, in particular the separation routines, the experiment
+scripts and the verification scripts, were written with the assistance of Claude (Anthropic), an
+AI model, used through Claude Code. All code was reviewed by the authors. The fast separators were
+checked against brute-force enumerations written directly from the definitions (`verify_*.py`),
+and the results reported in the article were checked independently of the scripts that produced
+them. The authors take full responsibility for the code and the results.
